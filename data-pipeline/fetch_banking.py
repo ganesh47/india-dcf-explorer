@@ -15,16 +15,19 @@ from pathlib import Path
 BANKING_DATA = [
     # Banks
     {
+        # HDFC Bank FY24: NIM 3.6%, RoA 1.59% (post-merger compression from 4.3%/1.82% in FY23)
         'ticker': 'HDFCBANK.NS', 'name': 'HDFC Bank', 'entity_type': 'bank',
-        'nim': 3.46, 'cost_of_funds': 4.90, 'yield_on_assets': 8.40,
+        'nim': 3.60, 'cost_of_funds': 4.90, 'yield_on_assets': 8.40,
         'casa_ratio': 37.0, 'roe': 16.5, 'pb_ratio': 3.0, 'coe': 13.5,
-        'cir': 40.2, 'credit_cost_ratio': 0.42, 'roa': 1.9, 'gnpa_ratio': 1.3,
+        'cir': 40.6, 'credit_cost_ratio': 0.42, 'roa': 1.7, 'gnpa_ratio': 1.3,
     },
     {
+        # ICICI Bank FY25: NIM 4.32%, RoA 2.23%, credit cost ~0.37% (cited from Q4FY25 data)
+        # CIR implied ~39% from FY25 performance review (opex/revenue)
         'ticker': 'ICICIBANK.NS', 'name': 'ICICI Bank', 'entity_type': 'bank',
-        'nim': 4.40, 'cost_of_funds': 4.60, 'yield_on_assets': 9.00,
+        'nim': 4.32, 'cost_of_funds': 4.60, 'yield_on_assets': 9.00,
         'casa_ratio': 42.0, 'roe': 18.0, 'pb_ratio': 3.5, 'coe': 13.8,
-        'cir': 43.0, 'credit_cost_ratio': 0.50, 'roa': 2.4, 'gnpa_ratio': 2.2,
+        'cir': 39.0, 'credit_cost_ratio': 0.37, 'roa': 2.23, 'gnpa_ratio': 1.67,
     },
     {
         'ticker': 'KOTAKBANK.NS', 'name': 'Kotak Mahindra Bank', 'entity_type': 'bank',
@@ -42,7 +45,8 @@ BANKING_DATA = [
         'ticker': 'SBIN.NS', 'name': 'State Bank of India', 'entity_type': 'bank',
         'nim': 3.28, 'cost_of_funds': 5.10, 'yield_on_assets': 8.38,
         'casa_ratio': 41.0, 'roe': 17.5, 'pb_ratio': 1.8, 'coe': 13.5,
-        'cir': 55.0, 'credit_cost_ratio': 0.28, 'roa': 1.0, 'gnpa_ratio': 2.2,
+        # SBI standalone CIR FY25: ~51.6% (cited from S&P commentary, Business Standard)
+        'cir': 51.6, 'credit_cost_ratio': 0.28, 'roa': 1.0, 'gnpa_ratio': 2.2,
     },
     {
         'ticker': 'INDUSINDBK.NS', 'name': 'IndusInd Bank', 'entity_type': 'bank',

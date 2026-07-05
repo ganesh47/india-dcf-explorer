@@ -98,6 +98,13 @@ export default function Home() {
           >
             Read Part 2: Lending & Growth →
           </a>
+          <a
+            href="https://ganesh47.github.io/blog/operating-ratio-and-dcf-lending-efficiency-vs-realization/"
+            target="_blank" rel="noopener noreferrer"
+            className="inline-block rounded-lg bg-teal-600 text-white border border-teal-400 px-5 py-2 text-sm font-semibold hover:bg-teal-500 transition-colors"
+          >
+            Read Part 3: Operating Ratio & DCF →
+          </a>
         </div>
       </div>
 
