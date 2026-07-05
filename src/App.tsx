@@ -7,6 +7,7 @@ import FCFWaterfall from './pages/FCFWaterfall'
 import SensitivityMatrix from './pages/SensitivityMatrix'
 import RateTracker from './pages/RateTracker'
 import Screener from './pages/Screener'
+import EfficiencyLab from './pages/EfficiencyLab'
 
 function Wrap({ children }: { children: React.ReactNode }) {
   return <Layout>{children}</Layout>
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/sensitivity" element={<Wrap><SensitivityMatrix /></Wrap>} />
         <Route path="/rates" element={<Wrap><RateTracker /></Wrap>} />
         <Route path="/screener" element={<Wrap><Screener /></Wrap>} />
+        <Route path="/efficiency-lab" element={<Wrap><EfficiencyLab /></Wrap>} />
       </Routes>
     </HashRouter>
   )

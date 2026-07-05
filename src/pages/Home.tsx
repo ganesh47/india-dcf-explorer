@@ -40,6 +40,12 @@ const TOOLS = [
     description: 'Filter 100+ companies by any financial metric. Pre-built: FCF yield > 5%, ROCE > WACC, ROE > 15%.',
     color: 'violet',
   },
+  {
+    to: '/efficiency-lab',
+    title: 'Efficiency Lab',
+    description: 'For banks and NBFCs: decompose NIM into operating cost, credit cost, and surviving RoA. The two-number truth behind lending returns.',
+    color: 'rose',
+  },
 ]
 
 const COLOR_MAP: Record<string, string> = {

@@ -55,4 +55,8 @@ export interface BankingEntity {
   roe: number
   pb_ratio: number
   coe: number
+  cir: number            // cost-to-income ratio, %
+  credit_cost_ratio: number  // provisions / avg advances, %
+  roa: number            // return on assets, %
+  gnpa_ratio: number     // gross NPA / gross advances, %
 }
