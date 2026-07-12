@@ -16,6 +16,139 @@ const SEGMENT_COLORS: Record<string, string> = {
   nbfc: '#7c3aed',
 }
 
+interface BusinessProfile {
+  segment: string
+  funding: string
+  nimDriver: string
+  cirDriver: string
+  creditCostDriver: string
+  tradeoff: string
+}
+
+const BUSINESS_PROFILES: Record<string, BusinessProfile> = {
+  'HDFCBANK.NS': {
+    segment: 'Diversified retail + wholesale',
+    funding: 'CASA 37% · term deposits · bonds',
+    nimDriver: 'HDFC Ltd merger absorbed a large low-yield mortgage book; blended NIM compressed from 4.3% (FY23) to 3.6% (FY24). Merger drag is a 2–3 year structural feature, not a run-rate.',
+    cirDriver: 'Scale leader: ₹25L cr assets amortise fixed costs that barely grow. iMobile and UPI digital stack displaced branch transaction costs at scale.',
+    creditCostDriver: 'Secured retail focus (home loans, auto, credit cards with proven underwriting). Book has been through 2016–18 corporate NPA cycle and COVID without blowout.',
+    tradeoff: 'Merger NIM drag is clearing; market now watches whether rapid retail expansion (especially unsecured) holds credit cost below 0.5% as the book seasons.',
+  },
+  'ICICIBANK.NS': {
+    segment: 'Retail-led private banking',
+    funding: 'CASA 42% · term deposits · international branches',
+    nimDriver: 'Deliberate pivot post-2016: exited low-yield corporate loans, grew credit cards, personal loans, kisan loans. NIM rebuilt from ~3.2% (FY19) to 4.3% (FY25).',
+    cirDriver: 'Best-in-class efficiency for a large bank. iMobile has 16M+ active users; digital origination cost per account is a fraction of branch. Fixed costs amortised over rapid asset growth.',
+    creditCostDriver: 'Decade of underwriting discipline after the 2016–18 corporate NPA writedown. Retail portfolio now well-seasoned; PCR at 82%+ provides forward buffer.',
+    tradeoff: 'Retail transformation is largely complete. Next test: do unsecured retail vintages (credit cards, personal loans) hold through a credit cycle, or does credit cost normalise higher?',
+  },
+  'KOTAKBANK.NS': {
+    segment: 'Premium banking + capital markets',
+    funding: 'CASA 43% · high-quality term deposits · conservative ALM',
+    nimDriver: 'Smaller balance sheet (₹5L cr vs HDFC\'s ₹25L cr) stays focused on SME and high-yield retail. No large low-yield infrastructure or agri book dragging NIM down.',
+    cirDriver: 'Less scale-efficient than HDFC/ICICI; premium franchise-building costs weigh against a smaller asset denominator. Uday Kotak-era conservatism kept headcount lean.',
+    creditCostDriver: 'Historical best-in-class credit culture. Conservative LTV on secured loans, tight screening on unsecured. Cleanest book among large private banks over any 10-year period.',
+    tradeoff: 'Premium positioning caps growth rate vs aggressive peers. Post-RBI embargo on digital onboarding and succession uncertainty have clouded the medium-term story.',
+  },
+  'AXISBANK.NS': {
+    segment: 'Retail + SME (post-transformation)',
+    funding: 'CASA 39% · term deposits · Citi India portfolio (2023)',
+    nimDriver: 'Citi India credit card acquisition added ₹26,000 cr of high-yield prime unsecured book. Retail mix improving after 2016–20 corporate NPA cleanup.',
+    cirDriver: 'Elevated by one-time Citi integration (technology, HR, branch consolidation costs). Expected to compress 300–400 bps as synergies materialise over FY25–26.',
+    creditCostDriver: 'Clean after aggressive write-offs FY17–21. Citi acquisition portfolio is prime quality (high CIBIL, high income borrowers). Normalised below peer levels.',
+    tradeoff: 'Integration cost drag is transient. If retail NIM holds post-rate compression, Axis is positioned for a CIR + RoA re-rating cycle — but the timeline is uncertain.',
+  },
+  'SBIN.NS': {
+    segment: 'Universal bank (government + retail + corporate)',
+    funding: 'CASA 41% · term deposits · government float balances',
+    nimDriver: 'Priority sector mandates (agriculture lent at below-market MCLR) and large government-entity loan exposure structurally compress NIM. Cannot be solved without mandate change.',
+    cirDriver: '~2.3 lakh employees, defined benefit pensions, 22,000 branches, union agreements. Cost structure cannot be rapidly restructured unlike a private bank.',
+    creditCostDriver: 'Decade of IBC-driven resolution and write-offs. GNPA has halved since the March 2018 peak (14.6% → ~2.2%). Credit cost at multi-year low — this is the cyclical upside.',
+    tradeoff: 'Credit cost recovery is real but cyclical. CIR gap vs private banks is structural. P/B discount (1.8× vs 3–3.5× for top private banks) reflects permanently higher CIR — not fixable without privatisation.',
+  },
+  'INDUSINDBK.NS': {
+    segment: 'Vehicle finance + microfinance + retail banking',
+    funding: 'CASA 37% · term deposits · bulk deposits (market-sensitive)',
+    nimDriver: 'Vehicle finance and BFIL microfinance (18–22% yields) carry the NIM. More than compensates for wholesale deposit disadvantage relative to CASA-heavy peers.',
+    cirDriver: 'Bharat Financial (BFIL) integration added a large rural MFI branch network running at different unit economics. Two operating models in one balance sheet.',
+    creditCostDriver: 'BFIL MFI book faced severe 2021–23 stress. Vehicle finance NPA cycle followed. Credit cost elevated during stabilisation; not yet at through-cycle normal.',
+    tradeoff: 'Two back-to-back credit stress events (MFI + vehicle) raise a structural question: is this idiosyncratic to integration, or does the business model inherently carry higher through-cycle credit cost?',
+  },
+  'BANDHANBNK.NS': {
+    segment: 'Microfinance → universal bank (conversion in progress)',
+    funding: 'CASA 34% (building) · term deposits · RBI liquidity',
+    nimDriver: 'Core MFI loans at 18–22% annual rates. Highest structural NIM in the bank universe — the MFI model requires high yield to cover field collection intensity and default risk.',
+    cirDriver: 'Simultaneously running two businesses: an MFI field collection network AND a full banking infrastructure (branches, ATMs, tech stack, CASA products). Opex for both, NIM primarily from MFI.',
+    creditCostDriver: 'West Bengal geography concentration + COVID disruption + borrower over-leverage → GNPA peaked above 10% in FY22. Still normalising toward structural level.',
+    tradeoff: 'If MFI credit stabilises AND bank franchise matures (as Equitas/AU SFB shows is possible), the operating leverage payoff is enormous. But MFI is structurally more cyclical than secured retail.',
+  },
+  'IDFCFIRSTB.NS': {
+    segment: 'Retail banking (transformed from infrastructure debt fund)',
+    funding: 'CASA 45% (actively built) · term deposits · residual bonds',
+    nimDriver: 'NIM rebuilt from ~2.5% (FY18) to 6.4% (FY25) by exiting low-yield infra loans and growing personal finance, vehicle, and MSME books. Deliberate 7-year transformation.',
+    cirDriver: 'Building an entire retail bank from a wholesale-only base: new branches, new technology, new talent — all at once. Every rupee of incremental NIM arrives with high upfront fixed cost.',
+    creditCostDriver: 'Transformation creates two simultaneous credit cost streams: legacy infrastructure NPAs resolving AND new retail book vintages seasoning. Both hit P&L together.',
+    tradeoff: 'The thesis: CIR compresses as CASA franchise matures and fixed costs are amortised over a growing book. The risk: does NIM hold while credit cost normalises, or does cycle timing work against the transformation?',
+  },
+  'BAJFINANCE.NS': {
+    segment: 'Consumer finance NBFC (EMI cards, consumer durables, personal loans)',
+    funding: 'NCDs · bank credit lines · commercial paper (no CASA; CoF ~8%)',
+    nimDriver: 'Must charge 18–28% on consumer and personal loans to cover: (a) 8% wholesale cost of funds, (b) ~1.8% expected credit loss, (c) lean operating costs, and still earn 4%+ RoA.',
+    cirDriver: 'Pure-play lending — no deposit branch network. Tech-led origination (Bajaj Finserv app), digital KYC, automated collections. Cost per loan kept lean despite 80M+ customer relationships.',
+    creditCostDriver: 'Unsecured consumer finance inherently carries expected credit loss. 1.8% is well-managed via vintage exposure limits and early-warning scoring — better than most peers at equivalent NIM.',
+    tradeoff: 'Wholesale funding is the structural Achilles\' heel: any NBFC funding stress (IL&FS event replay) spikes CoF right when loan book is stressed. High NIM only works with tightly controlled credit cost.',
+  },
+  'SHRIRAMFIN.NS': {
+    segment: 'Used commercial vehicle (CV) finance',
+    funding: 'NCDs · bank borrowings · retail NCD mobilisation (no deposit access)',
+    nimDriver: 'Used CVs (trucks, buses) financed to self-employed truckers with no formal credit history — secured on vehicle at 16–20%. Shriram\'s 50-year relationship with the trucking community IS the underwriting model.',
+    cirDriver: 'Field agents who know local truckers personally replace credit bureaus and income documents. Very low tech overhead; collection relationships built over decades. Simplest operating model in the sample.',
+    creditCostDriver: 'CV finance is IIP/freight cycle dependent: economic slowdown → trucks idle → EMIs missed. 2% is the through-cycle normalised cost; spikes in downturns but recoverable via vehicle repossession.',
+    tradeoff: 'Low-tech, high-touch field model is the durable moat — hard to replicate digitally. Must maintain underwriting discipline through freight downturns when growth temptation is highest.',
+  },
+  'M&MFIN.NS': {
+    segment: 'Rural vehicle + tractor + equipment finance',
+    funding: 'NCDs · bank borrowings · partial NHB refinance for housing',
+    nimDriver: 'Serves agricultural households with limited formal credit access; slightly lower yield than pure-CV peers because of Mahindra vehicle captive relationship and tractor financing norms.',
+    cirDriver: 'Rural distribution requires local branch presence and field agents — higher cost per loan than urban peers, but necessary for geographic market access in tier 3–5 towns.',
+    creditCostDriver: 'Kharif and rabi crop outcomes directly drive repayment capacity. Tractor demand is pro-cyclical with agricultural income. Elevated credit cost in drought years is structural, not a management failure.',
+    tradeoff: 'A leveraged bet on rural India income growth and monsoon normalcy. Good monsoon + crop price support = low credit cost; bad monsoon = elevated losses regardless of underwriting quality.',
+  },
+  'LTIM.NS': {
+    segment: 'Retail finance NBFC (divesting infrastructure exposure)',
+    funding: 'NCDs · bank borrowings · securitisation of retail pools',
+    nimDriver: 'Farm equipment, rural consumer, and two-wheeler loans carry 14–18% yield — structurally higher than the infrastructure debt being exited at 9–11%.',
+    cirDriver: 'Classic transformation inefficiency: wholesale infra book is shrinking (reducing denominator) faster than retail builds (growing denominator), widening the CIR ratio temporarily.',
+    creditCostDriver: 'Two credit cost streams simultaneously: legacy infra NPAs resolving AND new retail book vintages seasoning — the NBFC-level version of IDFC First Bank\'s transformation pattern.',
+    tradeoff: 'Retailisation direction is correct; the open question is execution speed. How quickly can new book profits offset legacy drag before wholesale borrowing headwinds compound?',
+  },
+  'MUTHOOTFIN.NS': {
+    segment: 'Gold loan NBFC',
+    funding: 'NCDs · bank borrowings (retail NCD issuance strength)',
+    nimDriver: 'Lends at 24–28% to borrowers who have gold but no formal credit history, income proof, or property. The yield compensates for expensive wholesale CoF and the borrower\'s credit invisibility.',
+    cirDriver: 'Simplest underwriting in all of Indian finance: assay the gold, weigh it, apply RBI-mandated 75% LTV, disburse in 15 minutes. No income verification, no employment check, no documentation complexity.',
+    creditCostDriver: 'Gold is the most liquid and price-stable collateral in India. At 75% LTV with active monitoring, auction proceeds nearly always cover outstanding principal even in a 20–25% gold price drawdown.',
+    tradeoff: 'Business is structurally simple but entirely dependent on two externalities: gold prices (collateral value) and RBI LTV regulations. A regulatory cap on LTV or interest rates materially changes unit economics.',
+  },
+  'AUBANK.NS': {
+    segment: 'Small Finance Bank (vehicle → full-service retail bank)',
+    funding: 'CASA 33% (actively building) · term deposits · SLR-exempt borrowings',
+    nimDriver: 'Vehicle and MSME roots carry higher yields (11–15%). SFB mandate: 75% of loans must be to priority sector — this naturally skews toward higher-yield sub-₹25L ticket retail.',
+    cirDriver: 'Building a full banking franchise from vehicle-only NBFC roots: new branches (350+), new tech stack, new liability products, new talent. CIR is high because the investment phase is ongoing.',
+    creditCostDriver: 'Tight underwriting culture from vehicle finance heritage maintained through rapid asset growth. GNPA under control despite 25–30% annual loan book CAGR. The rare case of scale with discipline.',
+    tradeoff: 'If CIR compresses as franchise matures (the small finance bank playbook that Equitas and Ujjivan have begun showing), operating leverage is the significant payoff. But timeline to maturity is uncertain.',
+  },
+  'AAVAS.NS': {
+    segment: 'Affordable housing finance (HFC)',
+    funding: 'NCDs · NHB refinancing · bank term loans · securitisation',
+    nimDriver: 'Targets self-employed informal sector homebuyers (contractors, traders, farmers) who cannot meet PSU bank income documentation norms. Charges 10–12% vs 8.5% at a public bank — the informality premium.',
+    cirDriver: 'Housing loan servicing model is structurally lean: long-tenure fixed amortising loans, property collateral, rule-based EMI collection. Per-loan servicing cost is low once originated.',
+    creditCostDriver: 'Conservative LTV (often <60% vs RBI maximum 90%). For low-income borrowers, the home loan is the single most protected repayment — social and cultural priority above other obligations.',
+    tradeoff: 'Growth ceiling is embedded: as borrowers build credit history and income documentation, they become eligible for cheaper bank mortgages. Customer success = customer graduation = NIM compression.',
+  },
+}
+
+
 export default function EfficiencyLab() {
   const { query, ready } = useDuckDB()
   const [banks, setBanks] = useState<BankingEntity[]>([])
@@ -416,6 +549,80 @@ Credit cost: ${p.data[2]}%`,
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Business model map */}
+      <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <h2 className="text-sm font-semibold text-slate-700 mb-1">Business Model Map</h2>
+        <p className="text-xs text-slate-400 mb-3">
+          Each lender's NIM, CIR, and credit cost profile is a consequence of its business model — not a management choice in isolation.
+          Click any row to select that entity in the charts above.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="text-xs border-collapse min-w-[1100px] w-full">
+            <thead>
+              <tr className="bg-slate-50 border-b-2 border-slate-200">
+                <th className="px-3 py-2.5 text-left font-semibold text-slate-600 w-48 whitespace-nowrap">Entity &amp; Segment</th>
+                <th className="px-3 py-2.5 text-left font-semibold text-amber-700">
+                  Why this NIM?
+                  <span className="font-normal text-amber-600 ml-1">(revenue rate)</span>
+                </th>
+                <th className="px-3 py-2.5 text-left font-semibold text-blue-700">
+                  Why this CIR?
+                  <span className="font-normal text-blue-600 ml-1">(operating cost drain)</span>
+                </th>
+                <th className="px-3 py-2.5 text-left font-semibold text-red-700">
+                  Why this credit cost?
+                  <span className="font-normal text-red-600 ml-1">(cash realization drain)</span>
+                </th>
+                <th className="px-3 py-2.5 text-left font-semibold text-slate-600 whitespace-nowrap">
+                  Strategic trade-off / watchpoint
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {banks.map((b) => {
+                const p = BUSINESS_PROFILES[b.ticker]
+                if (!p) return null
+                const isSelected = b.ticker === selected
+                return (
+                  <tr
+                    key={b.ticker}
+                    onClick={() => setSelected(b.ticker)}
+                    className={`cursor-pointer border-b border-slate-100 hover:bg-amber-50 align-top transition-colors ${isSelected ? 'bg-amber-50 border-l-2 border-l-amber-400' : ''}`}
+                  >
+                    <td className="px-3 py-3">
+                      <div className="font-semibold text-slate-800 leading-tight">{b.name}</div>
+                      <div className={`inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-medium ${b.entity_type === 'bank' ? 'bg-blue-100 text-blue-700' : 'bg-violet-100 text-violet-700'}`}>
+                        {b.entity_type.toUpperCase()}
+                      </div>
+                      <div className="text-slate-500 mt-1 leading-tight">{p.segment}</div>
+                      <div className="text-slate-400 mt-1 leading-tight">{p.funding}</div>
+                    </td>
+                    <td className="px-3 py-3 text-slate-700 leading-relaxed" style={{ maxWidth: '220px' }}>
+                      <span className="font-semibold text-amber-700">{b.nim.toFixed(2)}%</span>
+                      <span className="mx-1 text-slate-300">·</span>
+                      {p.nimDriver}
+                    </td>
+                    <td className="px-3 py-3 text-slate-700 leading-relaxed" style={{ maxWidth: '220px' }}>
+                      <span className="font-semibold text-blue-700">{b.cir.toFixed(1)}%</span>
+                      <span className="mx-1 text-slate-300">·</span>
+                      {p.cirDriver}
+                    </td>
+                    <td className="px-3 py-3 text-slate-700 leading-relaxed" style={{ maxWidth: '220px' }}>
+                      <span className="font-semibold text-red-700">{b.credit_cost_ratio.toFixed(2)}%</span>
+                      <span className="mx-1 text-slate-300">·</span>
+                      {p.creditCostDriver}
+                    </td>
+                    <td className="px-3 py-3 text-slate-600 leading-relaxed italic" style={{ maxWidth: '220px' }}>
+                      {p.tradeoff}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div className="rounded-lg bg-blue-50 border border-blue-200 px-5 py-4 text-sm text-blue-900">
