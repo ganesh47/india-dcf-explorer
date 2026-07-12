@@ -424,8 +424,8 @@ Credit cost: ${p.data[2]}%`,
         and credit cost falls by 0.3% — RoA lifts from 1.5% to ~2.1%, RoE lifts from 14% to ~19%,
         and the P/B multiple the market will pay can double. This is why bank investors obsess over
         these two ratios above all others.{' '}
-        <a href="https://ganesh47.github.io/blog/discounted-cash-flows-india-lending-and-growth-part-2/"
-          target="_blank" rel="noopener noreferrer" className="underline">Part 2 of the DCF series →</a>
+        <a href="https://ganesh47.github.io/blog/operating-ratio-and-dcf-lending-efficiency-vs-realization/"
+          target="_blank" rel="noopener noreferrer" className="underline">Part 3 of the DCF series →</a>
       </div>
     </div>
   )
