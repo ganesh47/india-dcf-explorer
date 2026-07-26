@@ -65,7 +65,26 @@ export default function LiquidityRiskLab() {
     query<LiquidityEntity>(
       `SELECT * FROM parquet_scan('liquidity_risk.parquet') ORDER BY liquidity_risk_score DESC`,
       ['liquidity_risk.parquet'],
-    ).then(setEntities).catch((e: unknown) => setLoadError(String(e)))
+    ).then((rows) =>
+      setEntities(rows.map((e) => ({
+        ...e,
+        // DuckDB-WASM returns integer columns as BigInt — coerce all numeric fields
+        total_assets_cr: Number(e.total_assets_cr),
+        funding_bank_pct: Number(e.funding_bank_pct),
+        funding_ncd_pct: Number(e.funding_ncd_pct),
+        funding_cp_pct: Number(e.funding_cp_pct),
+        funding_retail_pct: Number(e.funding_retail_pct),
+        funding_ecb_pct: Number(e.funding_ecb_pct),
+        funding_securitisation_pct: Number(e.funding_securitisation_pct),
+        alm_st_liab_pct: Number(e.alm_st_liab_pct),
+        alm_st_asset_pct: Number(e.alm_st_asset_pct),
+        alm_gap_pct: Number(e.alm_gap_pct),
+        gnpa_ratio: Number(e.gnpa_ratio),
+        credit_cost: Number(e.credit_cost),
+        crar_pct: Number(e.crar_pct),
+        liquidity_risk_score: Number(e.liquidity_risk_score),
+      })))
+    ).catch((e: unknown) => setLoadError(String(e)))
   }, [ready, query])
 
   const visible = entities.filter((e) =>
