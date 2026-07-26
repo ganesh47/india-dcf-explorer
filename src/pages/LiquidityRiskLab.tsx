@@ -152,26 +152,25 @@ Securitisation: ${e.funding_securitisation_pct.toFixed(1)}%`
   }
 
   // ── Chart 2: Risk Quadrant Scatter ───────────────────────────────────────
-  // Split into two series: selected (highlighted) vs rest
-  const unselectedData = visible
-    .filter((e) => e.ticker !== selected)
-    .map((e) => ({
-      value: [e.funding_cp_pct, e.alm_gap_pct, e.total_assets_cr, e.name, e.status, e.liquidity_risk_score] as [number, number, number, string, string, number],
-      itemStyle: { color: STATUS_COLOR[e.status] ?? '#94a3b8', opacity: 0.8 },
-    }))
-  const selectedData = visible
-    .filter((e) => e.ticker === selected)
-    .map((e) => ({
-      value: [e.funding_cp_pct, e.alm_gap_pct, e.total_assets_cr, e.name, e.status, e.liquidity_risk_score] as [number, number, number, string, string, number],
-      itemStyle: { color: STATUS_COLOR[e.status] ?? '#94a3b8', opacity: 1, borderColor: '#1e293b', borderWidth: 2 },
-    }))
+  // Flat-array data format matching the working EfficiencyLab pattern.
+  // [cp%, almGap, totalAssets, name, status, riskScore]
+  const scatterData = visible.map((e) => [
+    e.funding_cp_pct,
+    e.alm_gap_pct,
+    e.total_assets_cr,
+    e.name,
+    e.status,
+    e.liquidity_risk_score,
+  ])
+
+  const selName = sel?.name ?? ''
 
   const riskQuadrantOption = {
     backgroundColor: '#fff',
     tooltip: {
-      formatter: (p: { data: { value: [number, number, number, string, string, number] } }) => {
-        const [cp, almGap, , name, status, score] = p.data.value
-        return `<strong>${name}</strong><br/>CP%: ${cp.toFixed(1)}%<br/>ALM Gap: ${almGap >= 0 ? '+' : ''}${almGap.toFixed(0)}pp<br/>Risk score: ${score}/10<br/>Status: ${STATUS_LABEL[status] ?? status}`
+      formatter: (p: { data: [number, number, number, string, string, number] }) => {
+        const [cp, almGap, , name, status, score] = p.data
+        return `<strong>${name}</strong><br/>CP%: ${cp.toFixed(1)}%<br/>ALM Gap: ${almGap >= 0 ? '+' : ''}${almGap.toFixed(0)}pp<br/>Risk: ${score}/10<br/>Status: ${STATUS_LABEL[status] ?? status}`
       },
     },
     xAxis: {
@@ -191,39 +190,26 @@ Securitisation: ${e.funding_securitisation_pct.toFixed(1)}%`
     grid: { left: 64, right: 24, top: 30, bottom: 48 },
     series: [
       {
-        type: 'line',
-        data: [[0, 0], [42, 0]],
-        lineStyle: { color: '#fca5a5', width: 1, type: 'dashed' },
-        symbol: 'none', tooltip: { show: false }, silent: true,
-      },
-      {
-        name: 'Entities',
         type: 'scatter',
-        symbolSize: (d: [number, number, number]) => Math.max(14, Math.sqrt(d[2] / 1200)),
-        data: unselectedData,
+        symbolSize: (d: [number, number, number, string]) =>
+          Math.max(d[3] === selName ? 22 : 14, Math.sqrt(d[2] / 1200)),
+        data: scatterData,
         label: {
           show: true,
-          formatter: (p: { data: { value: [number, number, number, string] } }) =>
-            p.data.value[3]
+          formatter: (p: { data: [number, number, number, string] }) =>
+            p.data[3]
               .replace('IL&FS (Sep 2018)', 'IL&FS')
               .replace('DHFL (Jun 2019)', 'DHFL')
               .replace(' Bank', '').replace(' Finance', '').replace(' Financial Services', ''),
           position: 'right', fontSize: 9, color: '#475569',
         },
-      },
-      {
-        name: 'Selected',
-        type: 'scatter',
-        symbolSize: (d: [number, number, number]) => Math.max(16, Math.sqrt(d[2] / 1200)),
-        data: selectedData,
-        label: {
-          show: true,
-          formatter: (p: { data: { value: [number, number, number, string] } }) =>
-            p.data.value[3]
-              .replace('IL&FS (Sep 2018)', 'IL&FS')
-              .replace('DHFL (Jun 2019)', 'DHFL')
-              .replace(' Bank', '').replace(' Finance', '').replace(' Financial Services', ''),
-          position: 'right', fontSize: 9, color: '#1e293b', fontWeight: 'bold',
+        itemStyle: {
+          color: (p: { data: [number, number, number, string, string] }) =>
+            STATUS_COLOR[p.data[4]] ?? '#94a3b8',
+          opacity: 0.85,
+          borderColor: (p: { data: [number, number, number, string] }) =>
+            p.data[3] === selName ? '#1e293b' : 'transparent',
+          borderWidth: 2,
         },
       },
     ],
@@ -323,9 +309,9 @@ Securitisation: ${e.funding_securitisation_pct.toFixed(1)}%`
           {loaded
             ? <ReactECharts option={riskQuadrantOption} style={{ height: 340 }}
                 onEvents={{
-                  click: (p: { data: { value: [number, number, number, string, string] } }) => {
-                    if (!p?.data?.value) return
-                    const e = entities.find((x) => x.name === p.data.value[3])
+                  click: (p: { data: [number, number, number, string] }) => {
+                    if (!Array.isArray(p?.data)) return
+                    const e = entities.find((x) => x.name === p.data[3])
                     if (e) setSelected(e.ticker)
                   },
                 }} />
