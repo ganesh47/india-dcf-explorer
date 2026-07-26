@@ -105,6 +105,20 @@ export default function Home() {
           >
             Read Part 3: Operating Ratio & DCF →
           </a>
+          <a
+            href="https://ganesh47.github.io/blog/nbfc-liquidity-risk-ilfs-indusind/"
+            target="_blank" rel="noopener noreferrer"
+            className="inline-block rounded-lg bg-orange-600 text-white border border-orange-400 px-5 py-2 text-sm font-semibold hover:bg-orange-500 transition-colors"
+          >
+            Read: NBFC Liquidity Risk →
+          </a>
+          <a
+            href="https://ganesh47.github.io/blog/bank-nbfc-valuation-pbv-excess-returns/"
+            target="_blank" rel="noopener noreferrer"
+            className="inline-block rounded-lg bg-purple-600 text-white border border-purple-400 px-5 py-2 text-sm font-semibold hover:bg-purple-500 transition-colors"
+          >
+            Read Part 4: What Is a Bank Worth? →
+          </a>
         </div>
       </div>
 
