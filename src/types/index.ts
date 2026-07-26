@@ -61,6 +61,39 @@ export interface BankingEntity {
   gnpa_ratio: number     // gross NPA / gross advances, %
 }
 
+export interface ValuationEntity {
+  ticker: string
+  name: string
+  entity_type: 'bank' | 'nbfc'
+  as_of: string
+  market_cap_cr: number
+  book_value_per_share: number
+  cmp: number                    // current market price (₹)
+
+  // Valuation
+  pb_ratio: number               // actual market P/BV
+  roe: number                    // return on equity %, FY25
+  ke: number                     // cost of equity % (CAPM-derived)
+  sustainable_growth: number     // long-run sustainable g %
+  implied_pb: number             // Gordon fair-value: (RoE-g)/(Ke-g)
+  premium_discount_pct: number   // (pb_ratio/implied_pb - 1) × 100
+
+  // Excess Returns Model
+  excess_return_pct: number      // RoE - Ke (in %)
+  equity_capital_cr: number      // total equity (book value of equity)
+
+  // Financial fundamentals
+  nim: number
+  gnpa_ratio: number
+  crar_pct: number
+  roa: number
+  cir: number
+  credit_cost: number
+
+  franchise_quality: 'premium' | 'solid' | 'turnaround' | 'stressed'
+  note: string
+}
+
 export interface LiquidityEntity {
   ticker: string
   name: string

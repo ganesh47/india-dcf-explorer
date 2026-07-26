@@ -33,6 +33,10 @@ print("2b/5 Generating liquidity_risk.parquet (NBFC ALM and funding structure)�
 from fetch_liquidity_risk import generate_liquidity_risk
 generate_liquidity_risk(OUTPUT_DIR)
 
+print("2c/5 Generating bank_valuation.parquet (P/BV vs RoE valuation data)…")
+from fetch_bank_valuation import generate_bank_valuation
+generate_bank_valuation(OUTPUT_DIR)
+
 print("3/5  Generating sector_wacc.parquet (Damodaran + EY-NSE benchmarks)…")
 from fetch_damodaran import generate_sector_wacc
 generate_sector_wacc(OUTPUT_DIR)
