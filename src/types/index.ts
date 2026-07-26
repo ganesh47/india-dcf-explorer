@@ -60,3 +60,27 @@ export interface BankingEntity {
   roa: number            // return on assets, %
   gnpa_ratio: number     // gross NPA / gross advances, %
 }
+
+export interface LiquidityEntity {
+  ticker: string
+  name: string
+  entity_type: 'bank' | 'nbfc'
+  status: 'stable' | 'improving' | 'recovering' | 'at_risk' | 'historical_crisis'
+  as_of: string
+  total_assets_cr: number
+  funding_bank_pct: number        // bank term loans / borrowings %
+  funding_ncd_pct: number         // NCDs / borrowings %
+  funding_cp_pct: number          // commercial paper / borrowings % — rollover risk indicator
+  funding_retail_pct: number      // retail deposits or retail NCDs %
+  funding_ecb_pct: number         // external commercial borrowings %
+  funding_securitisation_pct: number
+  alm_st_liab_pct: number         // short-term liabilities (<1yr) as % of total liabilities
+  alm_st_asset_pct: number        // short-term assets (<1yr) as % of total assets
+  alm_gap_pct: number             // alm_st_liab_pct − alm_st_asset_pct: positive = mismatch (risky)
+  gnpa_ratio: number
+  credit_cost: number
+  crar_pct: number
+  rbi_action: string
+  liquidity_risk_score: number    // composite: 0 (safest) to 10 (crisis)
+  note: string
+}

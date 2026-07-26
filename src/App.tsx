@@ -8,6 +8,7 @@ import SensitivityMatrix from './pages/SensitivityMatrix'
 import RateTracker from './pages/RateTracker'
 import Screener from './pages/Screener'
 import EfficiencyLab from './pages/EfficiencyLab'
+import LiquidityRiskLab from './pages/LiquidityRiskLab'
 
 function Wrap({ children }: { children: React.ReactNode }) {
   return <Layout>{children}</Layout>
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/rates" element={<Wrap><RateTracker /></Wrap>} />
         <Route path="/screener" element={<Wrap><Screener /></Wrap>} />
         <Route path="/efficiency-lab" element={<Wrap><EfficiencyLab /></Wrap>} />
+        <Route path="/liquidity-risk-lab" element={<Wrap><LiquidityRiskLab /></Wrap>} />
       </Routes>
     </HashRouter>
   )

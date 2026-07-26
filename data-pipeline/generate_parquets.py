@@ -29,6 +29,10 @@ print("2/5  Generating banking.parquet (FY25 NIM/spread data)…")
 from fetch_banking import generate_banking
 generate_banking(OUTPUT_DIR)
 
+print("2b/5 Generating liquidity_risk.parquet (NBFC ALM and funding structure)…")
+from fetch_liquidity_risk import generate_liquidity_risk
+generate_liquidity_risk(OUTPUT_DIR)
+
 print("3/5  Generating sector_wacc.parquet (Damodaran + EY-NSE benchmarks)…")
 from fetch_damodaran import generate_sector_wacc
 generate_sector_wacc(OUTPUT_DIR)

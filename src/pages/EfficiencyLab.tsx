@@ -69,10 +69,10 @@ const BUSINESS_PROFILES: Record<string, BusinessProfile> = {
   'INDUSINDBK.NS': {
     segment: 'Vehicle finance + microfinance + retail banking',
     funding: 'CASA 37% · term deposits · bulk deposits (market-sensitive)',
-    nimDriver: 'Vehicle finance and BFIL microfinance (18–22% yields) carry the NIM. More than compensates for wholesale deposit disadvantage relative to CASA-heavy peers.',
-    cirDriver: 'Bharat Financial (BFIL) integration added a large rural MFI branch network running at different unit economics. Two operating models in one balance sheet.',
-    creditCostDriver: 'BFIL MFI book faced severe 2021–23 stress. Vehicle finance NPA cycle followed. Credit cost elevated during stabilisation; not yet at through-cycle normal.',
-    tradeoff: 'Two back-to-back credit stress events (MFI + vehicle) raise a structural question: is this idiosyncratic to integration, or does the business model inherently carry higher through-cycle credit cost?',
+    nimDriver: 'Vehicle finance and BFIL microfinance (18–22% yields) carry the NIM. Q4FY25 NIM collapsed to 2.25% as forex derivatives mis-marking (Rs 1,959.98 crore) reversed prior-quarter accrued income. FY25 average ~3.80%.',
+    cirDriver: 'Two operating models in one balance sheet (BFIL MFI + conventional banking) raise the base cost ratio. Q4FY25 credit surge and NIM compression drove CIR to ~54% for FY25 — above the level the franchise size should support.',
+    creditCostDriver: 'Double shock FY25: (1) BFIL MFI sector stress — PAR 30+ reached 7%+ in key geographies, slippages Rs 5,014 crore in Q4FY25 alone (>70% from MFI); (2) Rs 1,959.98 crore derivatives mis-marking concealed December 2023, disclosed March 2025 — 15 months later. Q4FY25 net loss: Rs 2,329 crore.',
+    tradeoff: 'Recovery underway: Q1FY27 net profit Rs 1,037 crore; CRAR 17.15%. But CRISIL AA+ Negative Outlook and Moody\'s BCA at ba2 (Negative) remain. The open question: does RoA normalise to 1.5%+ as MFI seasons, or does the compound governance + credit stress reveal a permanently higher through-cycle cost?',
   },
   'BANDHANBNK.NS': {
     segment: 'Microfinance → universal bank (conversion in progress)',

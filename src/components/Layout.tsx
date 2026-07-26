@@ -9,6 +9,7 @@ const NAV = [
   { to: '/rates', label: 'Rate Tracker' },
   { to: '/screener', label: 'Screener' },
   { to: '/efficiency-lab', label: 'Efficiency Lab' },
+  { to: '/liquidity-risk-lab', label: 'Liquidity Risk Lab' },
 ]
 
 export default function Layout({ children }: { children: React.ReactNode }) {

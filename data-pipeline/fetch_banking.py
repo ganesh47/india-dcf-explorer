@@ -49,10 +49,14 @@ BANKING_DATA = [
         'cir': 51.6, 'credit_cost_ratio': 0.28, 'roa': 1.0, 'gnpa_ratio': 2.2,
     },
     {
+        # FY25 stress data: Q4FY25 net loss Rs 2,329 crore (derivatives mis-marking
+        # Rs 1,959.98 crore + MFI book stress). GNPA 3.13% at Q4FY25 (peak).
+        # NIM collapsed to 2.25% in Q4; FY25 full-year average ~3.80%.
+        # Recovery: Q1FY27 net profit Rs 1,037 crore, CRAR 17.15%.
         'ticker': 'INDUSINDBK.NS', 'name': 'IndusInd Bank', 'entity_type': 'bank',
-        'nim': 4.29, 'cost_of_funds': 5.50, 'yield_on_assets': 9.79,
-        'casa_ratio': 37.0, 'roe': 12.0, 'pb_ratio': 1.0, 'coe': 14.8,
-        'cir': 48.0, 'credit_cost_ratio': 1.50, 'roa': 1.5, 'gnpa_ratio': 2.2,
+        'nim': 3.80, 'cost_of_funds': 5.80, 'yield_on_assets': 9.60,
+        'casa_ratio': 37.0, 'roe': 3.5, 'pb_ratio': 0.85, 'coe': 14.8,
+        'cir': 54.0, 'credit_cost_ratio': 2.50, 'roa': 0.35, 'gnpa_ratio': 3.13,
     },
     {
         'ticker': 'BANDHANBNK.NS', 'name': 'Bandhan Bank', 'entity_type': 'bank',
